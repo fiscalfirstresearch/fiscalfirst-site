@@ -9,13 +9,16 @@
 <meta name="google-site-verification" content="IRBe-J7IOppS2dLOy25c7gZ3H4NsPS9yNf9_WoJzoyw">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,700;12..96,800&family=Figtree:wght@400;500;600;700&display=swap" rel="stylesheet">
-<link rel="icon" href="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2040%2040%22%3E%3Crect%20width%3D%2240%22%20height%3D%2240%22%20rx%3D%2211%22%20fill%3D%22%232747ff%22%2F%3E%3Cpath%20d%3D%22M12%209.5h16.5v5.2H17.4v4h9.4v5.1h-9.4v6.7H12z%22%20fill%3D%22%23fff%22%2F%3E%3Crect%20x%3D%2225.6%22%20y%3D%2225%22%20width%3D%225.6%22%20height%3D%225.6%22%20rx%3D%221.4%22%20fill%3D%22%23c8f560%22%2F%3E%3C%2Fsvg%3E">
-<meta name="theme-color" content="#0a0e19">
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@600;700;800&family=Figtree:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="icon" href="favicon.png">
+<meta name="theme-color" content="#06132b">
 <meta property="og:type" content="website">
 <meta property="og:title" content="Fiscal First Research | Ayush Rathore, SEBI Registered Research Analyst">
 <meta property="og:description" content="Fiscal First Research is the research practice of Ayush Rathore, a SEBI Registered Research Analyst (INH000032197). Registration details, Investor Charter, disclosures and complaint data.">
 <meta property="og:url" content="https://fiscalfirst.in/">
+<meta property="og:image" content="https://fiscalfirst.in/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"ProfessionalService","name":"Fiscal First Research","url":"https://fiscalfirst.in/","founder":{"@type":"Person","name":"Ayush Rathore","jobTitle":"SEBI Registered Research Analyst"},"identifier":"INH000032197","telephone":"+919406855366","email":"fiscalfirst.research@gmail.com","address":{"@type":"PostalAddress","streetAddress":"Makan No. 181, Ward No. 5, Chhatri Colony, Soyat Kalan","addressLocality":"Agar Malwa","addressRegion":"Madhya Pradesh","postalCode":"465449","addressCountry":"IN"}}</script>
 <script src="https://unpkg.com/@phosphor-icons/web@2.1.1"></script>
 <style>
@@ -23,11 +26,11 @@
    Radius rule: buttons and chips are pills, cards 18px, inputs 12px. */
 :root{
   --bg:#ffffff; --surface:#ffffff; --tint:#f4f6fc; --tint-2:#eaeefb; --line:#e3e7f2;
-  --text:#0e1430; --muted:#4a5272; --brand:#2747ff; --accent:#2747ff; --accent-dark:#1e37c7; --accent-ink:#ffffff; --accent-soft:#e9edff;
-  --pop:#c8f560; --pop-soft:#f3fddc; --pop-ink:#0e1430;
+  --text:#0e1430; --muted:#4a5272; --brand:#183c84; --accent:#183c84; --accent-dark:#132f67; --accent-ink:#ffffff; --accent-soft:#e8ecf3;
+  --pop:#22b14c; --pop-soft:#ceeed8; --pop-ink:#0e1430; --down:#ea2a1f;
   --shadow:0 1px 2px rgb(14 20 48 / .05),0 12px 32px color-mix(in srgb,var(--accent) 8%,transparent);
   --r-card:18px; --r-input:12px; --max:1200px;
-  --display:"Bricolage Grotesque","Figtree",system-ui,sans-serif;
+  --display:"Montserrat","Figtree",system-ui,sans-serif;
   font-family:"Figtree",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;
   color-scheme:light;
 }
@@ -60,6 +63,8 @@ header.site{background:rgb(255 255 255 / .92);backdrop-filter:saturate(160%) blu
 header.site .wrap{display:flex;align-items:center;gap:24px;height:70px}
 .brand{display:flex;align-items:center;gap:11px;text-decoration:none;color:var(--text)}
 .logo{width:40px;height:40px;flex:none;display:block}
+.logo.img{width:auto;height:48px}
+.brand em,.fbrand em{font-style:normal;color:var(--accent)}
 .brand span{display:flex;flex-direction:column;line-height:1.15}
 .brand b{font-family:var(--display);font-size:1.08rem;letter-spacing:-.02em}
 .brand small{font-size:.74rem;color:var(--muted)}
@@ -243,7 +248,7 @@ input:focus,select:focus,textarea:focus{outline:none;border-color:var(--accent);
 .phead h1::after{content:"";display:block;width:56px;height:8px;border-radius:999px;background:var(--pop);margin-top:14px}
 .phead p{color:var(--muted);font-size:1.08rem;margin-top:10px}
 .crumbs{font-size:.85rem;color:var(--muted);margin-bottom:10px;font-weight:500}
-.doc{display:grid;grid-template-columns:240px 1fr;gap:56px;padding:48px 0 80px}
+.doc{display:grid;grid-template-columns:240px 1fr;gap:56px;padding:48px 20px 80px}
 .doc aside{position:sticky;top:96px;align-self:start;font-size:.9rem;display:grid;gap:4px}
 .doc aside a{display:block;color:var(--text);text-decoration:none;padding:9px 14px;border-radius:12px;font-weight:500}
 .doc aside a:hover{background:var(--accent-soft);color:var(--accent)}
@@ -274,7 +279,7 @@ input:focus,select:focus,textarea:focus{outline:none;border-color:var(--accent);
 @media (max-width:760px){.route{grid-template-columns:1fr}.route .card::after{display:none}}
 .charter h3{margin-top:24px}
 .charter ul{list-style:disc}
-.about{display:grid;grid-template-columns:340px 1fr;gap:56px;padding:56px 0 80px}
+.about{display:grid;grid-template-columns:340px 1fr;gap:56px;padding:56px 20px 80px}
 .portrait{aspect-ratio:4/5;border-radius:24px;background:var(--accent);position:relative;overflow:hidden;display:grid;place-items:center;color:#fff;text-align:center;font-size:.9rem;font-weight:600}
 .portrait::before{content:"";position:absolute;width:70%;aspect-ratio:1;border-radius:50%;border:40px solid var(--pop);right:-32%;bottom:-22%}
 .portrait::after{content:"";position:absolute;inset:0;background-image:radial-gradient(rgb(255 255 255 / .18) 1px,transparent 1px);background-size:18px 18px}
@@ -363,82 +368,83 @@ footer .warn{font-weight:700;color:var(--text);background:var(--pop-soft);border
 
 /* ---------- Dark theme (site.json "theme": "dark"). Lime carries actions and highlights, cobalt carries glow. ---------- */
 :root[data-theme="dark"]{
-  --bg:#0a0e19; --surface:#111729; --tint:#0d1322; --tint-2:#161d33; --line:rgb(255 255 255 / .09);
-  --text:#eef2fb; --muted:#a6aecb; --accent:#93a3ff; --accent-soft:color-mix(in srgb,#93a3ff 14%,transparent);
+  --bg:#06132b; --surface:#0c1e3e; --tint:#081830; --tint-2:#11254b; --line:rgb(255 255 255 / .09);
+  --text:#eef2fb; --muted:#a6aecb; --accent:#8c9ec2; --accent-soft:color-mix(in srgb,#8c9ec2 14%,transparent);
   --pop-soft:color-mix(in srgb,var(--pop) 9%,transparent);
   --shadow:inset 0 1px 0 rgb(255 255 255 / .04),0 24px 60px rgb(0 0 0 / .45);
   color-scheme:dark;
 }
 [data-theme="dark"] body{background:radial-gradient(900px 600px at 100% 0,color-mix(in srgb,var(--brand) 22%,transparent),transparent 70%) no-repeat,var(--bg)}
 [data-theme="dark"] :focus-visible{outline-color:var(--pop)}
-[data-theme="dark"] .regstrip{background:#05070e;border-bottom:1px solid var(--line)}
-[data-theme="dark"] header.site{background:rgb(10 14 25 / .78)}
+[data-theme="dark"] .regstrip{background:#040c1d;border-bottom:1px solid var(--line)}
+[data-theme="dark"] header.site{background:color-mix(in srgb,var(--bg) 78%,transparent)}
 [data-theme="dark"] nav.main a[aria-current="page"]{background:rgb(255 255 255 / .07);color:var(--pop)}
 [data-theme="dark"] nav.main a:hover{background:rgb(255 255 255 / .06)}
 [data-theme="dark"] .menu-btn{background:transparent;border-color:var(--line)}
-[data-theme="dark"] .btn{background:linear-gradient(90deg,var(--pop),color-mix(in srgb,var(--pop) 55%,#3ee08f));border-color:transparent;color:#0a0e19;box-shadow:0 0 0 1px color-mix(in srgb,var(--pop) 35%,transparent),0 10px 32px color-mix(in srgb,var(--pop) 28%,transparent)}
+[data-theme="dark"] .btn{background:linear-gradient(90deg,var(--pop),color-mix(in srgb,var(--pop) 55%,#3ee08f));border-color:transparent;color:var(--bg);box-shadow:0 0 0 1px color-mix(in srgb,var(--pop) 35%,transparent),0 10px 32px color-mix(in srgb,var(--pop) 28%,transparent)}
 [data-theme="dark"] .btn:hover{filter:brightness(1.06);box-shadow:0 0 0 1px var(--pop),0 14px 40px color-mix(in srgb,var(--pop) 40%,transparent)}
 [data-theme="dark"] .btn.ghost{background:rgb(255 255 255 / .03);color:var(--text);border-color:var(--line);box-shadow:none}
 [data-theme="dark"] .btn.ghost:hover{border-color:var(--pop);filter:none}
-[data-theme="dark"] nav.main .btn{color:#0a0e19}
+[data-theme="dark"] nav.main .btn{color:var(--bg)}
 [data-theme="dark"] .hl{background:linear-gradient(90deg,var(--pop),#5fe3a1);-webkit-background-clip:text;background-clip:text;color:transparent;padding:0}
 [data-theme="dark"] .hero::before{background:radial-gradient(520px 360px at 82% 30%,color-mix(in srgb,var(--brand) 38%,transparent),transparent 70%),radial-gradient(420px 300px at 0% 100%,color-mix(in srgb,var(--pop) 12%,transparent),transparent 70%)}
 [data-theme="dark"] .badge{background:rgb(255 255 255 / .04);border-color:color-mix(in srgb,var(--pop) 30%,transparent)}
 [data-theme="dark"] .badge i{color:var(--pop)}
 [data-theme="dark"] .art svg.scene{box-shadow:0 0 0 1px rgb(255 255 255 / .08),0 30px 80px color-mix(in srgb,var(--brand) 35%,transparent)}
-[data-theme="dark"] .float{background:rgb(17 23 41 / .86);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);border:1px solid var(--line);box-shadow:0 24px 50px rgb(0 0 0 / .5)}
+[data-theme="dark"] .float{background:color-mix(in srgb,var(--surface) 86%,transparent);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);border:1px solid var(--line);box-shadow:0 24px 50px rgb(0 0 0 / .5)}
 [data-theme="dark"] .verify .k i{color:var(--pop)}
 [data-theme="dark"] a{color:var(--pop)}
 [data-theme="dark"] .brand,[data-theme="dark"] .cstat,[data-theme="dark"] nav.main a:not(.btn),[data-theme="dark"] .sebi-tile a{color:var(--text)}
-[data-theme="dark"] .cstat .n{color:#0a0e19}
+[data-theme="dark"] .cstat .n{color:var(--bg)}
 [data-theme="dark"] .sebi-tile .num{color:var(--pop)}
 [data-theme="dark"] nav.main a[aria-current="page"]:not(.btn){color:var(--pop)}
 [data-theme="dark"] .facts div{background:var(--surface)}
-[data-theme="dark"] .sebi-tile{background:linear-gradient(135deg,var(--tint-2),#070a13)!important;border:1px solid color-mix(in srgb,var(--pop) 30%,transparent)!important}
-[data-theme="dark"] .marquee{background:var(--pop);color:#0a0e19}
+[data-theme="dark"] .sebi-tile{background:linear-gradient(135deg,var(--tint-2),#040c1d)!important;border:1px solid color-mix(in srgb,var(--pop) 30%,transparent)!important}
+[data-theme="dark"] .marquee{background:var(--pop);color:var(--bg)}
 [data-theme="dark"] .marquee span+span::before{background:var(--brand)}
 [data-theme="dark"] .cstats div{background:var(--surface)}
-[data-theme="dark"] .cstats div:first-child{background:var(--pop);color:#0a0e19}
+[data-theme="dark"] .cstats div:first-child{background:var(--pop);color:var(--bg)}
 [data-theme="dark"] .ct tbody tr:last-child td,[data-theme="dark"] .dt thead th{background:var(--tint-2)}
 [data-theme="dark"] section.band.tint{background:linear-gradient(180deg,transparent,var(--tint) 12%,var(--tint) 88%,transparent)}
 [data-theme="dark"] .statement{background:radial-gradient(520px 260px at 30% 60%,color-mix(in srgb,var(--brand) 26%,transparent),transparent 70%),radial-gradient(460px 240px at 72% 40%,color-mix(in srgb,var(--pop) 10%,transparent),transparent 70%)}
 [data-theme="dark"] .chip{background:var(--surface);border-color:var(--line);color:var(--accent)}
-[data-theme="dark"] .chip:nth-child(even){background:var(--pop);color:#0a0e19}
+[data-theme="dark"] .chip:nth-child(even){background:var(--pop);color:var(--bg)}
 [data-theme="dark"] .steps i{background:var(--surface);border-color:var(--accent);color:var(--accent)}
-[data-theme="dark"] .steps li:last-child i{background:var(--pop);border-color:var(--pop);color:#0a0e19}
+[data-theme="dark"] .steps li:last-child i{background:var(--pop);border-color:var(--pop);color:var(--bg)}
 [data-theme="dark"] .svc .lead{background:linear-gradient(140deg,var(--brand),color-mix(in srgb,var(--brand) 55%,#000))}
 [data-theme="dark"] .svc .side .card:last-child{background:var(--surface)}
-[data-theme="dark"] .svc .side .card:first-child h3,[data-theme="dark"] .svc .side .card:first-child p{color:#0a0e19}
+[data-theme="dark"] .svc .side .card:first-child h3,[data-theme="dark"] .svc .side .card:first-child p{color:var(--bg)}
 [data-theme="dark"] .upi{background:color-mix(in srgb,var(--pop) 7%,transparent);border-color:color-mix(in srgb,var(--pop) 28%,transparent)}
-[data-theme="dark"] .upi i.big{background:var(--pop);color:#0a0e19}
+[data-theme="dark"] .upi i.big{background:var(--pop);color:var(--bg)}
 [data-theme="dark"] .analyst{background:linear-gradient(135deg,var(--surface) 45%,color-mix(in srgb,var(--brand) 22%,var(--surface)));border:1px solid color-mix(in srgb,var(--pop) 38%,transparent);box-shadow:0 0 0 1px rgb(0 0 0 / .2),0 0 60px color-mix(in srgb,var(--pop) 10%,transparent)}
 [data-theme="dark"] .creds li{background:var(--tint-2)}
 [data-theme="dark"] .regbadge{background:linear-gradient(90deg,color-mix(in srgb,var(--pop) 16%,transparent),rgb(255 255 255 / .02));border:1px solid color-mix(in srgb,var(--pop) 45%,transparent)}
 [data-theme="dark"] .faq details{background:var(--surface)}
 [data-theme="dark"] .faq details[open]{border-color:var(--pop)}
 [data-theme="dark"] .faq summary::after{background:rgb(255 255 255 / .06);color:var(--pop)}
-[data-theme="dark"] .faq details[open] summary::after{background:var(--pop);color:#0a0e19}
+[data-theme="dark"] .faq details[open] summary::after{background:var(--pop);color:var(--bg)}
 [data-theme="dark"] .clist i{background:rgb(255 255 255 / .05);color:var(--pop)}
-[data-theme="dark"] input,[data-theme="dark"] select,[data-theme="dark"] textarea{background:#0c1222;border-color:rgb(255 255 255 / .16);color:var(--text)}
+[data-theme="dark"] input,[data-theme="dark"] select,[data-theme="dark"] textarea{background:var(--tint);border-color:rgb(255 255 255 / .16);color:var(--text)}
 [data-theme="dark"] input::placeholder,[data-theme="dark"] textarea::placeholder{color:#8a92b0}
 [data-theme="dark"] input:focus,[data-theme="dark"] select:focus,[data-theme="dark"] textarea:focus{border-color:var(--pop);box-shadow:0 0 0 4px color-mix(in srgb,var(--pop) 18%,transparent)}
 [data-theme="dark"] .err{color:#ff8a80}
 [data-theme="dark"] .ok{background:var(--tint-2);border-left-color:var(--pop)}
 [data-theme="dark"] .check input{accent-color:var(--pop)}
-[data-theme="dark"] .phead{background-color:#0b1020;background-image:radial-gradient(rgb(255 255 255 / .07) 1px,transparent 1px),radial-gradient(700px 300px at 90% 0,color-mix(in srgb,var(--brand) 30%,transparent),transparent 70%);background-size:22px 22px,auto}
+[data-theme="dark"] .phead{background-color:var(--bg);background-image:radial-gradient(rgb(255 255 255 / .07) 1px,transparent 1px),radial-gradient(700px 300px at 90% 0,color-mix(in srgb,var(--brand) 30%,transparent),transparent 70%);background-size:22px 22px,auto}
 [data-theme="dark"] .doc aside a{color:var(--muted)}
 [data-theme="dark"] .doc aside a:hover{background:rgb(255 255 255 / .05);color:var(--pop)}
 [data-theme="dark"] .note{background:var(--tint-2)}
 [data-theme="dark"] .route .card::before{background:var(--brand)}
-[data-theme="dark"] .route .card:first-child::before{background:var(--pop);color:#0a0e19}
+[data-theme="dark"] .route .card:first-child::before{background:var(--pop);color:var(--bg)}
 [data-theme="dark"] .route .card:not(:last-child)::after{border-color:var(--pop)}
 [data-theme="dark"] .portrait{background:var(--brand)}
-[data-theme="dark"] footer.site{background:#070a13}
+[data-theme="dark"] footer.site{background:#040c1d}
 [data-theme="dark"] .fcard{background:var(--surface)}
 [data-theme="dark"] footer a{color:var(--text)}
 [data-theme="dark"] footer a:hover{color:var(--pop)}
 [data-theme="dark"] footer .warn{background:color-mix(in srgb,var(--pop) 10%,transparent);color:var(--text)}
 [data-theme="dark"] .words .w{color:var(--text)}
+[data-theme="dark"] .brand em,[data-theme="dark"] .fbrand em{color:var(--pop)}
 @media (prefers-reduced-motion:no-preference){[data-theme="dark"] .words .w{color:rgb(238 242 251 / .16)}[data-theme="dark"] .words.in .w{color:var(--text)}}
 @media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important;animation:none!important}}
 /* Icons come from a CDN font; hide them until it loads so an offline copy shows no empty boxes */
@@ -462,8 +468,8 @@ html:not(.icons) i.ph,html:not(.icons) i.ph-fill{display:none!important}
 <header class="site">
   <div class="wrap">
     <a class="brand" href="#home" aria-label="Fiscal First Research, home">
-      <svg class="logo" viewBox="0 0 40 40" aria-hidden="true" focusable="false"><rect width="40" height="40" rx="11" fill="#2747ff"/><path d="M12 9.5h16.5v5.2H17.4v4h9.4v5.1h-9.4v6.7H12z" fill="#fff"/><rect x="25.6" y="25" width="5.6" height="5.6" rx="1.4" fill="#c8f560"/></svg>
-      <span><b>Fiscal First Research</b><small>Ayush Rathore, Research Analyst</small></span>
+      <img class="logo img" src="fiscal-first-mark.png" alt="" height="48">
+      <span><b>Fiscal <em>First</em> Research</b><small>Ayush Rathore, Research Analyst</small></span>
     </a>
     <button class="menu-btn" id="menuBtn" aria-expanded="false" aria-controls="nav">Menu</button>
     <nav class="main" id="nav" aria-label="Main">
@@ -503,7 +509,7 @@ html:not(.icons) i.ph,html:not(.icons) i.ph-fill{display:none!important}
             <line x1="322" y1="140" x2="322" y2="250"/><line x1="364" y1="170" x2="364" y2="280"/>
           </g>
           <g class="candles" fill="#fff"><rect x="61" y="170" width="18" height="60" rx="3"/><rect x="145" y="150" width="18" height="70" rx="3"/><rect x="229" y="170" width="18" height="66" rx="3"/><rect x="313" y="160" width="18" height="70" rx="3"/></g>
-          <g class="candles" style="fill:var(--pop)"><rect x="103" y="190" width="18" height="80" rx="3"/><rect x="187" y="200" width="18" height="78" rx="3"/><rect x="271" y="210" width="18" height="80" rx="3"/><rect x="355" y="188" width="18" height="72" rx="3"/></g>
+          <g class="candles" style="fill:var(--pop)"><rect x="103" y="190" width="18" height="80" rx="3"/><rect x="187" y="200" width="18" height="78" rx="3" style="fill:var(--down)"/><rect x="271" y="210" width="18" height="80" rx="3"/><rect x="355" y="188" width="18" height="72" rx="3"/></g>
           <g class="lens"><circle cx="250" cy="225" r="64" fill="none" stroke="#fff" stroke-width="10"/>
           <line x1="296" y1="271" x2="340" y2="315" stroke="#fff" stroke-width="14" stroke-linecap="round"/></g>
         </svg>
@@ -993,7 +999,7 @@ html:not(.icons) i.ph,html:not(.icons) i.ph-fill{display:none!important}
   <div class="wrap">
     <div class="cols">
       <div>
-        <div class="fbrand"><svg class="logo" viewBox="0 0 40 40" aria-hidden="true" focusable="false"><rect width="40" height="40" rx="11" fill="#2747ff"/><path d="M12 9.5h16.5v5.2H17.4v4h9.4v5.1h-9.4v6.7H12z" fill="#fff"/><rect x="25.6" y="25" width="5.6" height="5.6" rx="1.4" fill="#c8f560"/></svg><h4 style="margin:0">Fiscal First Research</h4></div>
+        <div class="fbrand"><img class="logo img" src="fiscal-first-mark.png" alt="" height="48"><h4 style="margin:0">Fiscal <em>First</em> Research</h4></div>
         <p style="margin-bottom:6px">Ayush Rathore, Proprietor</p>
         <p style="margin-bottom:6px">SEBI Registered <span>Research Analyst</span>, Individual<br>Reg. No. <span class="num">INH000032197</span>, valid from 13 November 2026, perpetual</p>
         <p style="margin-bottom:6px">Makan No. 181, Ward No. 5, Chhatri Colony, Soyat Kalan, Agar Malwa, Madhya Pradesh 465449<br><span class="num">+91 94068 55366</span>, fiscalfirst.research@gmail.com</p>
