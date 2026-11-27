@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="en" data-mode="ra">
+<html lang="en" data-mode="ra" data-theme="dark">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -11,7 +11,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,700;12..96,800&family=Figtree:wght@400;500;600;700&display=swap" rel="stylesheet">
 <link rel="icon" href="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2040%2040%22%3E%3Crect%20width%3D%2240%22%20height%3D%2240%22%20rx%3D%2211%22%20fill%3D%22%232747ff%22%2F%3E%3Cpath%20d%3D%22M12%209.5h16.5v5.2H17.4v4h9.4v5.1h-9.4v6.7H12z%22%20fill%3D%22%23fff%22%2F%3E%3Crect%20x%3D%2225.6%22%20y%3D%2225%22%20width%3D%225.6%22%20height%3D%225.6%22%20rx%3D%221.4%22%20fill%3D%22%23c8f560%22%2F%3E%3C%2Fsvg%3E">
-<meta name="theme-color" content="#2747ff">
+<meta name="theme-color" content="#0a0e19">
 <meta property="og:type" content="website">
 <meta property="og:title" content="Fiscal First Research | Ayush Rathore, SEBI Registered Research Analyst">
 <meta property="og:description" content="Fiscal First Research is the research practice of Ayush Rathore, a SEBI Registered Research Analyst (INH000032197). Registration details, Investor Charter, disclosures and complaint data.">
@@ -23,7 +23,7 @@
    Radius rule: buttons and chips are pills, cards 18px, inputs 12px. */
 :root{
   --bg:#ffffff; --surface:#ffffff; --tint:#f4f6fc; --tint-2:#eaeefb; --line:#e3e7f2;
-  --text:#0e1430; --muted:#4a5272; --accent:#2747ff; --accent-dark:#1e37c7; --accent-ink:#ffffff; --accent-soft:#e9edff;
+  --text:#0e1430; --muted:#4a5272; --brand:#2747ff; --accent:#2747ff; --accent-dark:#1e37c7; --accent-ink:#ffffff; --accent-soft:#e9edff;
   --pop:#c8f560; --pop-soft:#f3fddc; --pop-ink:#0e1430;
   --shadow:0 1px 2px rgb(14 20 48 / .05),0 12px 32px color-mix(in srgb,var(--accent) 8%,transparent);
   --r-card:18px; --r-input:12px; --max:1200px;
@@ -179,7 +179,7 @@ table{border-collapse:collapse;width:100%;font-variant-numeric:tabular-nums}
 
 /* Nature of business */
 .svc{display:grid;grid-template-columns:1.5fr 1fr;gap:18px}
-.svc .lead{padding:36px;background:var(--accent);color:var(--accent-ink);border-radius:var(--r-card);position:relative;overflow:hidden}
+.svc .lead{padding:36px;background:var(--brand);color:var(--accent-ink);border-radius:var(--r-card);position:relative;overflow:hidden}
 .svc .lead::after{content:"";position:absolute;right:-70px;top:-70px;width:200px;height:200px;border-radius:50%;border:32px solid color-mix(in srgb,var(--pop) 90%,transparent)}
 .svc .lead>*{position:relative;z-index:1;max-width:44ch}
 .svc .lead h3{padding-right:90px}
@@ -360,6 +360,86 @@ footer .warn{font-weight:700;color:var(--text);background:var(--pop-soft);border
 @keyframes grow{from{transform:scaleY(0)}to{transform:none}}
 @keyframes scan{0%,100%{transform:translate(0,0)}35%{transform:translate(-120px,-10px)}70%{transform:translate(90px,12px)}}
 @keyframes spin{to{transform:rotate(360deg)}}
+
+/* ---------- Dark theme (site.json "theme": "dark"). Lime carries actions and highlights, cobalt carries glow. ---------- */
+:root[data-theme="dark"]{
+  --bg:#0a0e19; --surface:#111729; --tint:#0d1322; --tint-2:#161d33; --line:rgb(255 255 255 / .09);
+  --text:#eef2fb; --muted:#a6aecb; --accent:#93a3ff; --accent-soft:color-mix(in srgb,#93a3ff 14%,transparent);
+  --pop-soft:color-mix(in srgb,var(--pop) 9%,transparent);
+  --shadow:inset 0 1px 0 rgb(255 255 255 / .04),0 24px 60px rgb(0 0 0 / .45);
+  color-scheme:dark;
+}
+[data-theme="dark"] body{background:radial-gradient(900px 600px at 100% 0,color-mix(in srgb,var(--brand) 22%,transparent),transparent 70%) no-repeat,var(--bg)}
+[data-theme="dark"] :focus-visible{outline-color:var(--pop)}
+[data-theme="dark"] .regstrip{background:#05070e;border-bottom:1px solid var(--line)}
+[data-theme="dark"] header.site{background:rgb(10 14 25 / .78)}
+[data-theme="dark"] nav.main a[aria-current="page"]{background:rgb(255 255 255 / .07);color:var(--pop)}
+[data-theme="dark"] nav.main a:hover{background:rgb(255 255 255 / .06)}
+[data-theme="dark"] .menu-btn{background:transparent;border-color:var(--line)}
+[data-theme="dark"] .btn{background:linear-gradient(90deg,var(--pop),color-mix(in srgb,var(--pop) 55%,#3ee08f));border-color:transparent;color:#0a0e19;box-shadow:0 0 0 1px color-mix(in srgb,var(--pop) 35%,transparent),0 10px 32px color-mix(in srgb,var(--pop) 28%,transparent)}
+[data-theme="dark"] .btn:hover{filter:brightness(1.06);box-shadow:0 0 0 1px var(--pop),0 14px 40px color-mix(in srgb,var(--pop) 40%,transparent)}
+[data-theme="dark"] .btn.ghost{background:rgb(255 255 255 / .03);color:var(--text);border-color:var(--line);box-shadow:none}
+[data-theme="dark"] .btn.ghost:hover{border-color:var(--pop);filter:none}
+[data-theme="dark"] nav.main .btn{color:#0a0e19}
+[data-theme="dark"] .hl{background:linear-gradient(90deg,var(--pop),#5fe3a1);-webkit-background-clip:text;background-clip:text;color:transparent;padding:0}
+[data-theme="dark"] .hero::before{background:radial-gradient(520px 360px at 82% 30%,color-mix(in srgb,var(--brand) 38%,transparent),transparent 70%),radial-gradient(420px 300px at 0% 100%,color-mix(in srgb,var(--pop) 12%,transparent),transparent 70%)}
+[data-theme="dark"] .badge{background:rgb(255 255 255 / .04);border-color:color-mix(in srgb,var(--pop) 30%,transparent)}
+[data-theme="dark"] .badge i{color:var(--pop)}
+[data-theme="dark"] .art svg.scene{box-shadow:0 0 0 1px rgb(255 255 255 / .08),0 30px 80px color-mix(in srgb,var(--brand) 35%,transparent)}
+[data-theme="dark"] .float{background:rgb(17 23 41 / .86);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);border:1px solid var(--line);box-shadow:0 24px 50px rgb(0 0 0 / .5)}
+[data-theme="dark"] .verify .k i{color:var(--pop)}
+[data-theme="dark"] a{color:var(--pop)}
+[data-theme="dark"] .brand,[data-theme="dark"] .cstat,[data-theme="dark"] nav.main a:not(.btn),[data-theme="dark"] .sebi-tile a{color:var(--text)}
+[data-theme="dark"] .cstat .n{color:#0a0e19}
+[data-theme="dark"] .sebi-tile .num{color:var(--pop)}
+[data-theme="dark"] nav.main a[aria-current="page"]:not(.btn){color:var(--pop)}
+[data-theme="dark"] .facts div{background:var(--surface)}
+[data-theme="dark"] .sebi-tile{background:linear-gradient(135deg,var(--tint-2),#070a13)!important;border:1px solid color-mix(in srgb,var(--pop) 30%,transparent)!important}
+[data-theme="dark"] .marquee{background:var(--pop);color:#0a0e19}
+[data-theme="dark"] .marquee span+span::before{background:var(--brand)}
+[data-theme="dark"] .cstats div{background:var(--surface)}
+[data-theme="dark"] .cstats div:first-child{background:var(--pop);color:#0a0e19}
+[data-theme="dark"] .ct tbody tr:last-child td,[data-theme="dark"] .dt thead th{background:var(--tint-2)}
+[data-theme="dark"] section.band.tint{background:linear-gradient(180deg,transparent,var(--tint) 12%,var(--tint) 88%,transparent)}
+[data-theme="dark"] .statement{background:radial-gradient(520px 260px at 30% 60%,color-mix(in srgb,var(--brand) 26%,transparent),transparent 70%),radial-gradient(460px 240px at 72% 40%,color-mix(in srgb,var(--pop) 10%,transparent),transparent 70%)}
+[data-theme="dark"] .chip{background:var(--surface);border-color:var(--line);color:var(--accent)}
+[data-theme="dark"] .chip:nth-child(even){background:var(--pop);color:#0a0e19}
+[data-theme="dark"] .steps i{background:var(--surface);border-color:var(--accent);color:var(--accent)}
+[data-theme="dark"] .steps li:last-child i{background:var(--pop);border-color:var(--pop);color:#0a0e19}
+[data-theme="dark"] .svc .lead{background:linear-gradient(140deg,var(--brand),color-mix(in srgb,var(--brand) 55%,#000))}
+[data-theme="dark"] .svc .side .card:last-child{background:var(--surface)}
+[data-theme="dark"] .svc .side .card:first-child h3,[data-theme="dark"] .svc .side .card:first-child p{color:#0a0e19}
+[data-theme="dark"] .upi{background:color-mix(in srgb,var(--pop) 7%,transparent);border-color:color-mix(in srgb,var(--pop) 28%,transparent)}
+[data-theme="dark"] .upi i.big{background:var(--pop);color:#0a0e19}
+[data-theme="dark"] .analyst{background:linear-gradient(135deg,var(--surface) 45%,color-mix(in srgb,var(--brand) 22%,var(--surface)));border:1px solid color-mix(in srgb,var(--pop) 38%,transparent);box-shadow:0 0 0 1px rgb(0 0 0 / .2),0 0 60px color-mix(in srgb,var(--pop) 10%,transparent)}
+[data-theme="dark"] .creds li{background:var(--tint-2)}
+[data-theme="dark"] .regbadge{background:linear-gradient(90deg,color-mix(in srgb,var(--pop) 16%,transparent),rgb(255 255 255 / .02));border:1px solid color-mix(in srgb,var(--pop) 45%,transparent)}
+[data-theme="dark"] .faq details{background:var(--surface)}
+[data-theme="dark"] .faq details[open]{border-color:var(--pop)}
+[data-theme="dark"] .faq summary::after{background:rgb(255 255 255 / .06);color:var(--pop)}
+[data-theme="dark"] .faq details[open] summary::after{background:var(--pop);color:#0a0e19}
+[data-theme="dark"] .clist i{background:rgb(255 255 255 / .05);color:var(--pop)}
+[data-theme="dark"] input,[data-theme="dark"] select,[data-theme="dark"] textarea{background:#0c1222;border-color:rgb(255 255 255 / .16);color:var(--text)}
+[data-theme="dark"] input::placeholder,[data-theme="dark"] textarea::placeholder{color:#8a92b0}
+[data-theme="dark"] input:focus,[data-theme="dark"] select:focus,[data-theme="dark"] textarea:focus{border-color:var(--pop);box-shadow:0 0 0 4px color-mix(in srgb,var(--pop) 18%,transparent)}
+[data-theme="dark"] .err{color:#ff8a80}
+[data-theme="dark"] .ok{background:var(--tint-2);border-left-color:var(--pop)}
+[data-theme="dark"] .check input{accent-color:var(--pop)}
+[data-theme="dark"] .phead{background-color:#0b1020;background-image:radial-gradient(rgb(255 255 255 / .07) 1px,transparent 1px),radial-gradient(700px 300px at 90% 0,color-mix(in srgb,var(--brand) 30%,transparent),transparent 70%);background-size:22px 22px,auto}
+[data-theme="dark"] .doc aside a{color:var(--muted)}
+[data-theme="dark"] .doc aside a:hover{background:rgb(255 255 255 / .05);color:var(--pop)}
+[data-theme="dark"] .note{background:var(--tint-2)}
+[data-theme="dark"] .route .card::before{background:var(--brand)}
+[data-theme="dark"] .route .card:first-child::before{background:var(--pop);color:#0a0e19}
+[data-theme="dark"] .route .card:not(:last-child)::after{border-color:var(--pop)}
+[data-theme="dark"] .portrait{background:var(--brand)}
+[data-theme="dark"] footer.site{background:#070a13}
+[data-theme="dark"] .fcard{background:var(--surface)}
+[data-theme="dark"] footer a{color:var(--text)}
+[data-theme="dark"] footer a:hover{color:var(--pop)}
+[data-theme="dark"] footer .warn{background:color-mix(in srgb,var(--pop) 10%,transparent);color:var(--text)}
+[data-theme="dark"] .words .w{color:var(--text)}
+@media (prefers-reduced-motion:no-preference){[data-theme="dark"] .words .w{color:rgb(238 242 251 / .16)}[data-theme="dark"] .words.in .w{color:var(--text)}}
 @media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important;animation:none!important}}
 /* Icons come from a CDN font; hide them until it loads so an offline copy shows no empty boxes */
 html:not(.icons) i.ph,html:not(.icons) i.ph-fill{display:none!important}
@@ -405,7 +485,7 @@ html:not(.icons) i.ph,html:not(.icons) i.ph-fill{display:none!important}
     <div class="wrap">
       <div class="hero-copy">
         <span class="badge"><i class="ph-fill ph-seal-check"></i>SEBI Registered Research Analyst</span>
-        <h1>Independent research on <span class="rot"><span class="hl on">Indian securities</span><span class="hl" aria-hidden="true">listed companies</span><span class="hl" aria-hidden="true">market trends</span></span>.</h1>
+        <h1>Independent research on <span class="rot"><span class="hl on">Indian securities</span><span class="hl" aria-hidden="true">listed companies</span><span class="hl" aria-hidden="true">market trends</span></span></h1>
         <p class="lede">Fiscal First Research is run by Ayush Rathore. Research reports go only to clients who have accepted the terms of service.</p>
         <div class="ctas">
           <a class="btn shine" href="#disclosures"><i class="ph ph-file-text"></i>Read the disclosures</a>
@@ -415,7 +495,7 @@ html:not(.icons) i.ph,html:not(.icons) i.ph-fill{display:none!important}
       <div class="art">
         <svg class="scene" viewBox="0 0 520 460" preserveAspectRatio="xMidYMid slice" aria-hidden="true" focusable="false">
           <defs><pattern id="g" width="26" height="26" patternUnits="userSpaceOnUse"><path d="M26 0H0V26" fill="none" stroke="#fff" stroke-opacity=".09"/></pattern></defs>
-          <rect width="520" height="460" style="fill:var(--accent)"/><rect width="520" height="460" fill="url(#g)"/>
+          <rect width="520" height="460" style="fill:var(--brand)"/><rect width="520" height="460" fill="url(#g)"/>
           <circle class="ring" cx="430" cy="380" r="150" fill="none" style="stroke:var(--pop)" stroke-width="44"/>
           <g class="wicks" stroke="#fff" stroke-opacity=".75" stroke-width="2">
             <line x1="70" y1="150" x2="70" y2="250"/><line x1="112" y1="170" x2="112" y2="290"/><line x1="154" y1="130" x2="154" y2="240"/>
