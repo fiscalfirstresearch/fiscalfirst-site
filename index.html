@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="en" data-mode="ra" data-theme="dark" data-motif="bull">
+<html lang="en" data-mode="ra" data-theme="light" data-skin="" data-motif="bull">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -11,7 +11,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@600;700;800&family=Figtree:wght@400;500;600;700&display=swap" rel="stylesheet">
 <link rel="icon" href="favicon.png">
-<meta name="theme-color" content="#06132b">
+<meta name="theme-color" content="#183c84">
 <meta property="og:type" content="website">
 <meta property="og:title" content="Fiscal First Research | Ayush Rathore, SEBI Registered Research Analyst">
 <meta property="og:description" content="Fiscal First Research is the research practice of Ayush Rathore, a SEBI Registered Research Analyst (INH000032197). Registration details, Investor Charter, disclosures and complaint data.">
@@ -30,12 +30,14 @@
   --pop:#22b14c; --pop-soft:#ceeed8; --pop-ink:#0e1430; --down:#ea2a1f;
   --shadow:0 1px 2px rgb(14 20 48 / .05),0 12px 32px color-mix(in srgb,var(--accent) 8%,transparent);
   --r-card:18px; --r-input:12px; --max:1200px;
-  --display:"Montserrat","Figtree",system-ui,sans-serif;
+  --display:"Montserrat","Figtree",system-ui,sans-serif; --mono:"Cascadia Mono",ui-monospace,"Cascadia Mono",monospace;
   font-family:"Figtree",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;
   color-scheme:light;
 }
 *{box-sizing:border-box}
 html{scroll-behavior:smooth}
+html,body{overflow-x:clip}
+body{overflow-wrap:break-word}
 body{margin:0;background:var(--bg);color:var(--text);font-size:16px;line-height:1.65;-webkit-font-smoothing:antialiased}
 a{color:var(--accent);text-underline-offset:3px}
 h1,h2,h3,h4{font-family:var(--display);line-height:1.12;margin:0 0 .5em;letter-spacing:-.02em;font-weight:700}
@@ -339,6 +341,57 @@ footer .warn{font-weight:700;color:var(--text);background:var(--pop-soft);border
 .regbadge b{font-family:var(--display);font-size:1.25rem;color:#fff}
 @media (max-width:860px){.analyst{grid-template-columns:1fr;padding:20px}.analyst .portrait{max-width:300px}}
 .portrait img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:2}
+/* Business look: ticker, photo hero, service cards, markets band */
+.ticker{background:var(--surface);border-bottom:1px solid var(--line);min-height:46px}
+.topbar{background:var(--text);color:#c9cfe6;font-size:.84rem}
+.topbar .wrap{display:flex;gap:6px 26px;flex-wrap:wrap;align-items:center;padding-top:8px;padding-bottom:8px}
+.topbar a{color:#fff;text-decoration:none;display:inline-flex;align-items:center;gap:6px}
+.topbar span{display:inline-flex;align-items:center;gap:6px}
+.topbar .push{margin-left:auto}
+@media (max-width:640px){.topbar span,.topbar a[href^="mailto"]{display:none}}
+.art[data-photo] svg.scene{display:none}
+.art[data-photo]{background:linear-gradient(180deg,transparent 55%,rgb(6 19 43 / .35)),var(--himg) center/cover;border-radius:28px}
+.hero[data-photo]{background:linear-gradient(90deg,var(--bg) 0%,var(--bg) 36%,color-mix(in srgb,var(--bg) 55%,transparent) 58%,color-mix(in srgb,var(--bg) 5%,transparent) 100%),var(--himg) right center/cover}
+.hero[data-photo]::before{display:none}
+.art.hform{min-height:0;display:flex;flex-direction:column;align-items:flex-end;justify-content:center}
+.hcard{padding:26px 26px 22px;width:min(430px,100%);background:var(--surface);border-radius:var(--r-card);box-shadow:0 2px 4px rgb(14 20 48 / .06),0 30px 60px rgb(14 20 48 / .22)}
+.hcard h2{font-size:1.4rem;margin-bottom:4px}
+.hcard .field{margin-bottom:12px}
+.ok.hcard{border-left:4px solid var(--pop)}
+.plan>img{display:block;width:calc(100% + 56px);margin:-28px -28px 18px;height:150px;object-fit:cover;border-radius:var(--r-card) var(--r-card) 0 0}
+.plan{overflow:hidden}
+.plan-grid:has(> :nth-child(5)){grid-template-columns:repeat(auto-fit,minmax(200px,1fr))}
+.plan > .btn:last-child{margin-top:auto}
+@media (max-width:860px){.hero[data-photo]{background:linear-gradient(color-mix(in srgb,var(--bg) 92%,transparent),color-mix(in srgb,var(--bg) 80%,transparent)),var(--himg) center/cover}.art.hform{align-items:stretch}.hcard{width:100%}}
+.scards{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
+.scard{background:var(--surface);border:1px solid var(--line);border-radius:var(--r-card);overflow:hidden;box-shadow:var(--shadow);transition:transform .25s,box-shadow .25s}
+.scard:hover{transform:translateY(-4px);box-shadow:0 2px 4px rgb(14 20 48 / .06),0 24px 48px color-mix(in srgb,var(--accent) 16%,transparent)}
+.scard img{display:block;width:100%;height:200px;object-fit:cover}
+.scard div{padding:20px 22px 24px}
+.scard p{margin:0;color:var(--muted);font-size:.95rem}
+.markets{background:linear-gradient(rgb(255 255 255 / .9),rgb(255 255 255 / .94)),var(--mimg) center/cover fixed}
+.mk-grid{display:grid;grid-template-columns:1fr 1fr;gap:20px}
+.mk{padding:10px;overflow:hidden}
+.mk-note{color:var(--muted);margin-top:14px}
+@media (max-width:860px){.scards,.mk-grid{grid-template-columns:1fr}.markets{background-attachment:scroll}}
+@media (prefers-reduced-motion:reduce){.scard{transition:none}.scard:hover{transform:none}}
+/* Trust facts and photos (site.json trust, office) */
+.trust-grid{display:grid;grid-template-columns:1.15fr .85fr;gap:36px;align-items:start}
+.trust-grid:not(:has(figure)){grid-template-columns:1fr}
+.trust{list-style:none;padding:0;margin:0;display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:14px}
+.trust li{background:var(--surface);border:1px solid var(--line);border-radius:var(--r-card);padding:20px 22px;box-shadow:var(--shadow)}
+.trust li i{font-size:1.6rem;color:var(--accent);display:block;margin-bottom:10px}
+.trust li b{display:block;font-family:var(--display);font-size:1.04rem;margin-bottom:4px}
+.trust li p{margin:0 0 6px;font-size:.92rem;color:var(--muted)}
+.trust li a{font-size:.88rem;font-weight:600}
+figure.shot{margin:0;border-radius:var(--r-card);overflow:hidden;border:1px solid var(--line);box-shadow:var(--shadow);background:var(--surface)}
+figure.shot img{display:block;width:100%;height:auto}
+figure.shot figcaption{padding:12px 16px;font-size:.86rem;color:var(--muted)}
+figure.shot.cert{position:sticky;top:96px}
+.office{display:grid;grid-template-columns:.75fr 1.25fr;gap:56px;align-items:center}
+.office figure img{aspect-ratio:4/5;object-fit:cover;object-position:top}
+.hp{position:absolute;left:-9999px;width:1px;height:1px;opacity:0}
+@media (max-width:860px){.trust-grid,.office{grid-template-columns:1fr;gap:28px}.trust{grid-template-columns:1fr}figure.shot.cert{position:static}.office figure{max-width:360px}}
 .fcards{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-top:36px}
 .fcard{background:var(--surface);border:1px solid var(--line);border-radius:var(--r-card);padding:18px 20px}
 .fcard h4{font-size:.95rem;margin-bottom:8px}
@@ -446,6 +499,57 @@ footer .warn{font-weight:700;color:var(--text);background:var(--pop-soft);border
 [data-theme="dark"] .words .w{color:var(--text)}
 [data-theme="dark"] .brand em,[data-theme="dark"] .fbrand em{color:var(--pop)}
 @media (prefers-reduced-motion:no-preference){[data-theme="dark"] .words .w{color:rgb(238 242 251 / .16)}[data-theme="dark"] .words.in .w{color:var(--text)}}
+
+/* ---------- Business blocks (site.json delivery, community, plans). Optional; any skin. ---------- */
+.deliv-list{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:28px}
+.deliv-list li{border-top:2px solid var(--text);padding-top:18px}
+.deliv-list .when{display:inline-block;font-family:var(--mono);font-size:.82rem;font-weight:600;color:var(--accent);margin-bottom:10px;letter-spacing:.01em}
+.deliv-list h3{font-size:1.1rem;margin-bottom:6px}
+.deliv-list p{color:var(--muted);font-size:.94rem;margin:0}
+.comm-grid{display:grid;grid-template-columns:1fr 1fr;gap:20px}
+.comm-col{display:grid;gap:12px;align-content:start;padding:22px;border-radius:var(--r-card);background:var(--tint);border:1px solid var(--line)}
+.comm-col.clients{background:var(--accent-soft)}
+.comm-col h3{font-size:.95rem;display:flex;gap:8px;align-items:center;margin:0 0 4px}
+.ch{display:grid;grid-template-columns:46px 1fr auto;column-gap:14px;align-items:center;padding:16px 18px;border-radius:calc(var(--r-card) - 4px);background:var(--surface);border:1px solid var(--line);color:var(--text);text-decoration:none;transition:transform .25s cubic-bezier(.16,1,.3,1),border-color .2s}
+a.ch:hover{transform:translateY(-2px);border-color:var(--accent)}
+.ch>i{grid-row:1/3;width:46px;height:46px;border-radius:12px;display:grid;place-items:center;font-size:1.55rem;--b:var(--accent);background:color-mix(in srgb,var(--b) 14%,transparent);color:var(--b)}
+.ch>i.ph-telegram-logo{--b:#229ed9}.ch>i.ph-whatsapp-logo{--b:#1fae55}.ch>i.ph-youtube-logo{--b:#e8132f}.ch>i.ph-instagram-logo{--b:#d6249f}
+.ch .k{grid-column:2;font-size:.74rem;font-weight:700;color:var(--muted);line-height:1.3}
+.ch b{grid-column:2;font-family:var(--display);font-size:1.06rem;line-height:1.25}
+.ch .h{grid-column:3;grid-row:1/3;font-size:.8rem;color:var(--muted);text-align:right}
+.ch p{grid-column:1/-1;margin:12px 0 0;font-size:.92rem;color:var(--muted);max-width:none}
+.ch .go{grid-column:1/-1;font-size:.86rem;font-weight:700;color:var(--accent);margin-top:8px}
+.official{display:flex;gap:14px;align-items:flex-start;margin-top:20px;padding:18px 20px;border-radius:var(--r-card);border:1.5px dashed color-mix(in srgb,var(--accent) 50%,transparent);font-size:.94rem}
+.official>i{font-size:1.6rem;color:var(--accent);flex:none}
+@media (max-width:820px){.comm-grid{grid-template-columns:1fr}.ch .h{grid-column:2;grid-row:auto;text-align:left}}
+.plan-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:18px;align-items:stretch}
+.plan{display:flex;flex-direction:column;padding:28px;border-radius:var(--r-card);border:1px solid var(--line);background:var(--surface)}
+.plan.feat{border:2px solid var(--accent);box-shadow:var(--shadow)}
+.plan h3{font-size:1.3rem;margin-bottom:4px}
+.plan .for{color:var(--muted);font-size:.93rem;margin:0 0 18px;padding-bottom:4px}
+.plan .fee{margin:0;display:flex;align-items:baseline;gap:8px;flex-wrap:wrap}
+.plan .fee b{font-family:var(--display);font-size:2.2rem;letter-spacing:-.03em;line-height:1}
+.plan .fee span{color:var(--muted);font-size:.9rem}
+.plan .gst{font-size:.8rem;color:var(--muted);margin:6px 0 18px}
+.plan ul{list-style:none;padding:0;margin:0 0 18px;display:grid;gap:9px;font-size:.94rem}
+.plan li{padding-left:26px;position:relative}
+.plan li::before{content:"";position:absolute;left:2px;top:.42em;width:12px;height:7px;border-left:2.5px solid var(--accent);border-bottom:2.5px solid var(--accent);transform:rotate(-45deg)}
+.plan .via{margin:auto 0 0;font-size:.86rem;color:var(--muted);display:flex;gap:8px;align-items:center;border-top:1px solid var(--line);padding-top:14px}
+.plan .btn{justify-content:center;margin-top:14px}
+.plan-note{margin-top:22px;font-size:.88rem;color:var(--muted);max-width:92ch}
+.langs{display:flex;gap:6px}
+.langs span{font-size:.78rem;font-weight:700;padding:4px 10px;border-radius:999px;background:var(--tint);color:var(--muted)}
+.langs span:first-child{background:var(--pop);color:var(--pop-ink)}
+
+/* Hero art panels shared by skins: a message feed built from site.json delivery items */
+.feed .msg{display:grid;grid-template-columns:auto 1fr;column-gap:12px;row-gap:6px;padding:14px 16px;border-radius:14px;background:var(--surface);border:1px solid var(--line)}
+.feed .msg .t{grid-row:1/4;font-family:var(--mono);font-size:.74rem;font-weight:600;color:var(--accent);padding-top:2px;min-width:5.6em}
+.feed .msg b{font-size:.92rem;line-height:1.3}
+.feed .msg .bar{height:7px;border-radius:4px;background:color-mix(in srgb,var(--text) 14%,transparent)}
+.feed .msg .bar.s{width:62%}
+
+@media (max-width:860px){[data-skin] .analyst{grid-template-columns:1fr}}
+@media (max-width:760px){[data-skin] .upi{grid-template-columns:1fr}}
 @media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important;animation:none!important}}
 /* Icons come from a CDN font; hide them until it loads so an offline copy shows no empty boxes */
 html:not(.icons) i.ph,html:not(.icons) i.ph-fill{display:none!important}
@@ -472,25 +576,20 @@ html:not(.icons) i.ph,html:not(.icons) i.ph-fill{display:none!important}
 <a class="skip" href="#main">Skip to content</a>
 
 
-<div class="regstrip">
-  <div class="wrap">
-    <span class="tag">SEBI Registered Research Analyst</span>
-    <span>Individual</span>
-    <span>Reg. No. <b class="num">INH000032197</b></span>
-    <span>Validity: <b>13 November 2026, perpetual</b></span>
-    <a href="https://www.sebi.gov.in/sebiweb/other/OtherAction.do?doRecognisedFpi=yes&amp;intmId=14" target="_blank" rel="noopener">Verify on SEBI</a>
-  </div>
-</div>
+
+<div class="topbar"><div class="wrap"><a class="num" href="tel:+919406855366"><i class="ph ph-phone"></i> +91 94068 55366</a><a href="mailto:fiscalfirst.research@gmail.com"><i class="ph ph-envelope-simple"></i> fiscalfirst.research@gmail.com</a><span><i class="ph ph-clock"></i> Mon to Sat, 10 am to 6 pm</span><a class="push" href="#home:book">Write to us</a></div></div>
 
 <header class="site">
   <div class="wrap">
     <a class="brand" href="#home" aria-label="Fiscal First Research, home">
-      <img class="logo img" src="fiscal-first-mark.png" alt="" height="48">
-      <span><b>Fiscal <em>First</em> Research</b><small>Ayush Rathore, Research Analyst</small></span>
+      <img class="logo img" src="fiscal-first-mark-light.png" alt="" height="48">
+      <span><b>Fiscal <em>First</em> Research</b><small>Trust the process</small></span>
     </a>
     <button class="menu-btn" id="menuBtn" aria-expanded="false" aria-controls="nav">Menu</button>
     <nav class="main" id="nav" aria-label="Main">
       <a href="#home">Home</a>
+      <a href="#home:plans">Services</a>
+      <a href="#home:markets">Markets</a>
       <a href="#about">About</a>
       <a href="#charter">Investor Charter</a>
       <a href="#disclosures">Disclosures</a>
@@ -504,58 +603,115 @@ html:not(.icons) i.ph,html:not(.icons) i.ph-fill{display:none!important}
 
 <!-- ============ HOME ============ -->
 <section class="page" id="p-home" data-title="Home">
-  <div class="hero">
+  <div class="hero" style="--himg:url('https://images.unsplash.com/photo-1653299311171-31939b3b84b0?w=1600&q=70&auto=format&fit=crop')" data-photo>
     <div class="wrap">
       <div class="hero-copy">
         <span class="badge"><i class="ph-fill ph-seal-check"></i>SEBI Registered Research Analyst</span>
         <h1>Independent research on <span class="rot"><span class="hl on">Indian securities</span><span class="hl" aria-hidden="true">listed companies</span><span class="hl" aria-hidden="true">market trends</span></span></h1>
-        <p class="lede">Fiscal First Research is run by Ayush Rathore. Research reports go only to clients who have accepted the terms of service.</p>
+        <p class="lede">Fiscal First Research publishes research on Indian listed companies and market trends for individual investors. Every report sets out the reasoning, the risks and any holding in the stock.</p>
         <div class="ctas">
-          <a class="btn shine" href="#disclosures"><i class="ph ph-file-text"></i>Read the disclosures</a>
-          <a class="btn ghost" href="#complaints">Complaints</a>
+          <a class="btn shine" href="#home:plans"><i class="ph ph-arrow-down"></i>See our services</a>
+          <a class="btn ghost" href="#disclosures">Read the disclosures</a>
         </div>
       </div>
-      <div class="art">
-        <svg class="scene" viewBox="0 0 520 460" preserveAspectRatio="xMidYMid slice" aria-hidden="true" focusable="false">
-          <defs><pattern id="g" width="26" height="26" patternUnits="userSpaceOnUse"><path d="M26 0H0V26" fill="none" stroke="#fff" stroke-opacity=".09"/></pattern></defs>
-          <rect width="520" height="460" style="fill:var(--brand)"/><rect width="520" height="460" fill="url(#g)"/>
-          <circle class="ring" cx="430" cy="380" r="150" fill="none" style="stroke:var(--pop)" stroke-width="44"/>
-          <g class="wicks" stroke="#fff" stroke-opacity=".75" stroke-width="2">
-            <line x1="70" y1="150" x2="70" y2="250"/><line x1="112" y1="170" x2="112" y2="290"/><line x1="154" y1="130" x2="154" y2="240"/>
-            <line x1="196" y1="180" x2="196" y2="300"/><line x1="238" y1="150" x2="238" y2="260"/><line x1="280" y1="190" x2="280" y2="310"/>
-            <line x1="322" y1="140" x2="322" y2="250"/><line x1="364" y1="170" x2="364" y2="280"/>
-          </g>
-          <g class="candles" fill="#fff"><rect x="61" y="170" width="18" height="60" rx="3"/><rect x="145" y="150" width="18" height="70" rx="3"/><rect x="229" y="170" width="18" height="66" rx="3"/><rect x="313" y="160" width="18" height="70" rx="3"/></g>
-          <g class="candles" style="fill:var(--pop)"><rect x="103" y="190" width="18" height="80" rx="3"/><rect x="187" y="200" width="18" height="78" rx="3" style="fill:var(--down)"/><rect x="271" y="210" width="18" height="80" rx="3"/><rect x="355" y="188" width="18" height="72" rx="3"/></g>
-          <g class="lens"><circle cx="250" cy="225" r="64" fill="none" stroke="#fff" stroke-width="10"/>
-          <line x1="296" y1="271" x2="340" y2="315" stroke="#fff" stroke-width="14" stroke-linecap="round"/></g>
-        </svg>
-        <a class="float cstat" href="#complaints"><span class="n" data-c="pending">0</span><span>Complaints pending<small data-c="month"></small></span></a>
-        <div class="float verify">
-          <div class="k"><i class="ph-fill ph-seal-check"></i>SEBI registration number</div>
-          <div class="v num">INH000032197</div>
-          <a href="https://www.sebi.gov.in/sebiweb/other/OtherAction.do?doRecognisedFpi=yes&amp;intmId=14" target="_blank" rel="noopener">Check it on SEBI's register</a>
-        </div>
+
+      <div class="art hform">
+        <form class="card hcard" id="heroForm" novalidate>
+          <h2>Ask for a call back</h2>
+          <p class="small muted">Leave your number and we will call you back during office hours (Mon to Sat, 10 am to 6 pm).</p>
+          <div class="field"><label for="hName">Full name</label><input id="hName" name="name" required autocomplete="name"><span class="err" aria-live="polite"></span></div>
+          <div class="field"><label for="hPhone">Mobile number</label><input id="hPhone" name="phone" required inputmode="tel" pattern="[0-9+ ]{10,15}" autocomplete="tel"><span class="err" aria-live="polite"></span></div>
+          <div class="field"><label for="hService">Service you are interested in</label><select id="hService" name="service" required><option value="">Choose one</option><option>Index Option Basic</option><option>Index Option Premium</option><option>Index F&amp;O Premium</option><option>Stock Cash Premium</option><option>HNI Service</option><option>Not sure yet</option></select><span class="err" aria-live="polite"></span></div>
+          <input class="hp" name="website" tabindex="-1" autocomplete="off" aria-hidden="true" aria-label="Leave this empty">
+          <label class="check" for="hConsent"><input type="checkbox" id="hConsent" required> <span>I agree to be contacted about this request, as set out in the <a href="#policies:privacy">privacy notice</a>.</span></label>
+          <span class="err" id="hConsentErr" aria-live="polite"></span>
+          <button class="btn" type="submit" style="width:100%;justify-content:center;margin-top:12px">Request a call back</button>
+        </form>
+        <div class="ok hcard" id="heroOk" role="status" tabindex="-1"><h3>Thank you</h3><p>Reference <b class="num" id="heroRef"></b>. We will call you on the number you gave during office hours.</p><p class="small muted" id="heroOkM" hidden>If you don't hear from us, call +91 94068 55366 or write to fiscalfirst.research@gmail.com.</p></div>
       </div>
     </div>
   </div>
-
-  <div class="wrap">
-    <dl class="facts rv">
-      <div class="sebi-tile"><a href="https://www.sebi.gov.in/sebiweb/other/OtherAction.do?doRecognisedFpi=yes&amp;intmId=14" target="_blank" rel="noopener"><span class="big">SEBI</span><span class="num">INH000032197</span><small>Check it on SEBI's register</small></a></div>
-      <div><dt><i class="ph ph-user"></i>Registration type</dt><dd>Individual</dd></div>
-      <div><dt><i class="ph ph-buildings"></i>Supervised by</dt><dd>BSE Ltd (RAASB)</dd></div>
-      <div><dt><i class="ph ph-certificate"></i>NISM certification</dt><dd>Series XV</dd></div>
-    </dl>
-  </div>
-
-  <div class="marquee" aria-label="Registration and risk statement">
-    <div class="track">
-      <span>SEBI Registered Research Analyst</span><span class="num">INH000032197</span><span>Investment in securities market are subject to market risks. Read all the related documents carefully before investing.</span><span>Fees only through banking channels, never in cash</span>
-      <span aria-hidden="true">SEBI Registered Research Analyst</span><span class="num" aria-hidden="true">INH000032197</span><span aria-hidden="true">Investment in securities market are subject to market risks. Read all the related documents carefully before investing.</span><span aria-hidden="true">Fees only through banking channels, never in cash</span>
+  <section class="band plans" id="plans">
+    <div class="wrap">
+      <div class="sec-head rv"><h2>Our research services</h2><p>Five research services that cover index options, index futures and stocks. Each one can be taken monthly or quarterly.</p></div>
+      <div class="plan-grid rv"><article class="plan"><img src="https://images.unsplash.com/photo-1611974789855-9c2a0a7236a3?w=700&q=70&auto=format&fit=crop" alt="" width="700" height="420" loading="lazy"><h3>Index Option Basic</h3><p class="for">Research and recommendations on index options.</p><a class="btn ghost" href="#home" data-service="Index Option Basic">Ask about this service</a></article><article class="plan"><img src="https://images.unsplash.com/photo-1649003515353-c58a239cf662?w=700&q=70&auto=format&fit=crop" alt="" width="700" height="420" loading="lazy"><h3>Index Option Premium</h3><p class="for">Research and recommendations on index options, at the premium level of coverage.</p><a class="btn ghost" href="#home" data-service="Index Option Premium">Ask about this service</a></article><article class="plan"><img src="https://images.unsplash.com/photo-1645226880663-81561dcab0ae?w=700&q=70&auto=format&fit=crop" alt="" width="700" height="420" loading="lazy"><h3>Index F&amp;O Premium</h3><p class="for">Research and recommendations on index futures and index options.</p><a class="btn ghost" href="#home" data-service="Index F&amp;O Premium">Ask about this service</a></article><article class="plan"><img src="https://images.unsplash.com/photo-1543286386-713bdd548da4?w=700&q=70&auto=format&fit=crop" alt="" width="700" height="420" loading="lazy"><h3>Stock Cash Premium</h3><p class="for">Research and recommendations on stocks in the cash segment.</p><a class="btn ghost" href="#home" data-service="Stock Cash Premium">Ask about this service</a></article><article class="plan"><img src="https://images.unsplash.com/photo-1772588627373-729b0f47e5bb?w=700&q=70&auto=format&fit=crop" alt="" width="700" height="420" loading="lazy"><h3>HNI Service</h3><p class="for">Research and recommendations across all segments.</p><a class="btn ghost" href="#home" data-service="HNI Service">Ask about this service</a></article></div>
+      <p class="plan-note rv">The fee for each service is shared with you before you sign up, together with the terms of service and the <a href="#disclosures:mitc">Most Important Terms</a>. Fees are paid only by bank transfer, UPI or cheque, never in cash.</p>
     </div>
-  </div>
-
+  </section>
+  <section class="band statement">
+    <div class="wrap">
+      <span class="chip c1" aria-hidden="true"><i class="ph ph-magnifying-glass"></i></span>
+      <span class="chip c2" aria-hidden="true"><i class="ph ph-scales"></i></span>
+      <span class="chip c3" aria-hidden="true"><i class="ph ph-shield-check"></i></span>
+      <span class="chip c4" aria-hidden="true"><i class="ph ph-file-text"></i></span>
+      <span class="chip c5" aria-hidden="true"><i class="ph ph-chart-bar"></i></span>
+      <span class="chip c6" aria-hidden="true"><i class="ph ph-seal-check"></i></span>
+      <h2 class="words">Every report sets out the reasoning, the risks and any holding in the security.</h2>
+      <p>So you can check the work and decide for yourself.</p>
+    </div>
+  </section>
+  <section class="band markets" id="markets" style="--mimg:url('https://images.unsplash.com/photo-1651341050677-24dba59ce0fd?w=1800&q=70&auto=format&fit=crop')">
+    <div class="wrap">
+      <div class="sec-head rv"><h2>Markets today</h2><p>Live index levels and the economic events coming up this week in India and the US.</p></div>
+      <div class="mk-grid rv">
+        <div class="card mk"><div class="tradingview-widget-container"><div class="tradingview-widget-container__widget"></div><script type="text/javascript" src="https://s3.tradingview.com/external-embedding/embed-widget-market-quotes.js" async>{"width":"100%","height":420,"symbolsGroups":[{"name":"Indices","symbols":[{"name":"BSE:SENSEX","displayName":"Sensex"},{"name":"BSE:SNSX50","displayName":"Sensex 50"},{"name":"FX_IDC:USDINR","displayName":"USD to INR"},{"name":"TVC:GOLD","displayName":"Gold"},{"name":"TVC:UKOIL","displayName":"Brent crude"},{"name":"FOREXCOM:SPXUSD","displayName":"S&P 500"}]}],"showSymbolLogo":false,"isTransparent":true,"colorTheme":"light","locale":"en"}</script></div></div>
+        <div class="card mk"><div class="tradingview-widget-container"><div class="tradingview-widget-container__widget"></div><script type="text/javascript" src="https://s3.tradingview.com/external-embedding/embed-widget-events.js" async>{"width":"100%","height":420,"colorTheme":"light","isTransparent":true,"locale":"en","importanceFilter":"0,1","countryFilter":"in,us"}</script></div></div>
+      </div>
+      <p class="small rv mk-note">Market data comes from TradingView and may be delayed. It is shown for information only and is not a research recommendation.</p>
+    </div>
+  </section>
+  <section class="band tint">
+    <div class="wrap">
+      <div class="sec-head rv">
+        <h2>How onboarding works</h2>
+        <p>These are the steps SEBI requires before research is provided to a client.</p>
+      </div>
+      <ol class="steps rv">
+        <li><i class="ph ph-user-plus"></i><h3>Registration</h3><p>You register as a user. No recommendation is given before onboarding is complete.</p></li>
+        <li><i class="ph ph-file-text"></i><h3>Terms and consent</h3><p>You read the terms of service and the Most Important Terms, and give consent before any fee.</p></li>
+        <li><i class="ph ph-identification-card"></i><h3>KYC</h3><p>KYC for fee-paying clients, through a KYC Registration Agency.</p></li>
+        <li><i class="ph ph-currency-inr"></i><h3>Fee</h3><p>Paid by bank transfer, UPI or cheque. Never in cash. You receive an invoice for every payment.</p></li>
+        <li><i class="ph ph-chart-line-up"></i><h3>Reports</h3><p>Every report goes to all clients of a service at the same time. You decide whether to act on it.</p></li>
+      </ol>
+    </div>
+  </section>
+  <section class="band tint" id="trust">
+    <div class="wrap">
+      <div class="sec-head rv"><h2>Facts you can check for yourself</h2><p>Each of these can be confirmed with the body that issued it. Please check before you sign up with any research analyst.</p></div>
+      <div class="trust-grid rv">
+        <ul class="trust"><li><i class="ph ph-seal-check" aria-hidden="true"></i><b>Registered with SEBI</b><p>Research Analyst registration INH000032197, granted on 13 November 2026. The registration is perpetual.</p><a href="https://www.sebi.gov.in/sebiweb/other/OtherAction.do?doRecognisedFpi=yes&amp;intmId=14" target="_blank" rel="noopener">Check SEBI’s register</a></li><li><i class="ph ph-certificate" aria-hidden="true"></i><b>NISM certified analyst</b><p>Ayush Rathore passed NISM Series XV, the Research Analyst certification exam, in October 2025. The certificate is valid until 26 October 2028.</p><a href="https://certifications.nism.ac.in/nismskills" target="_blank" rel="noopener">Verify on NISM</a></li><li><i class="ph ph-map-pin" aria-hidden="true"></i><b>An office at a known address</b><p>The practice runs from its own office in Soyat Kalan, Agar Malwa, the address on its SEBI registration.</p></li><li><i class="ph ph-shield-check" aria-hidden="true"></i><b>Fees only to the firm’s account</b><p>Fees go only to the account named on your invoice, by bank transfer, UPI or cheque. Cash is never accepted.</p></li></ul>
+        
+      </div>
+    </div>
+  </section>
+  <section class="band tint">
+    <div class="wrap">
+      <div class="faqwrap">
+      <div class="rv"><h2>Questions people ask before signing up</h2><p class="muted">Answers to what clients most often ask about the research, fees and how the service works.</p></div>
+      <div class="faq rv">
+        <details><summary>Do you own the stocks you write about?</summary><p>Sometimes. Every report states whether I or my relatives hold the stock, and I follow SEBI's trading restrictions around the date of a report.</p></details>
+        <details><summary>Will you trade for me or manage my money?</summary><p>No. I can't execute any trade on your behalf and I never ask for your trading, demat or bank login or OTP.</p></details>
+        <details><summary>What does it cost and how do I pay?</summary><p>The fee is shared with you before you sign up and is written into the terms of service. For individual and HUF clients, SEBI caps a research analyst's fee at ₹1,51,000 a year per family. You pay by bank transfer, UPI or cheque. Cash is not accepted.</p></details>
+        <details><summary>What if I cancel?</summary><p>You get back the fee for the unexpired period. There is no breakage fee.</p></details>
+        <details><summary>Do you show your track record?</summary><p>No. SEBI lets research analysts publish performance only after it is verified by the Past Risk and Return Verification Agency (PaRRVA), so this site carries no return figures.</p></details>
+        <details><summary>Is AI used in the research?</summary><p>No. Research reports and recommendations are prepared without AI tools. The details are on the <a href="#disclosures:ai">Disclosures</a> page.</p></details>
+      </div>
+      </div>
+    </div>
+  </section>
+  <section class="band" style="padding-top:0">
+    <div class="wrap">
+      <div class="upi rv">
+        <i class="ph ph-shield-check big" aria-hidden="true"></i>
+        <div>
+          <h2 style="font-size:1.25rem;margin-bottom:4px">Paying fees safely</h2>
+          <div class="id num">My SEBI validated UPI ID (ending .ra@valid) will be shown here once my bank issues it. Until then, pay only by bank transfer to the account named on your invoice.</div>
+          <p class="muted small" style="margin:6px 0 0">SEBI gives every registered research analyst a UPI handle ending in <b>.ra@valid</b>. Before you pay, check the UPI ID and bank account on SEBI Check on the SEBI website. If someone asks you to pay into any other account, it is not me.</p>
+        </div>
+        <a class="btn" href="https://www.sebi.gov.in" target="_blank" rel="noopener">Open SEBI website</a>
+      </div>
+    </div>
+  </section>
   <section class="band" id="status">
     <div class="wrap">
       <div class="sec-head rv">
@@ -580,98 +736,6 @@ html:not(.icons) i.ph,html:not(.icons) i.ph-fill{display:none!important}
       </div>
     </div>
   </section>
-
-  <section class="band statement">
-    <div class="wrap">
-      <span class="chip c1" aria-hidden="true"><i class="ph ph-magnifying-glass"></i></span>
-      <span class="chip c2" aria-hidden="true"><i class="ph ph-scales"></i></span>
-      <span class="chip c3" aria-hidden="true"><i class="ph ph-shield-check"></i></span>
-      <span class="chip c4" aria-hidden="true"><i class="ph ph-file-text"></i></span>
-      <span class="chip c5" aria-hidden="true"><i class="ph ph-chart-bar"></i></span>
-      <span class="chip c6" aria-hidden="true"><i class="ph ph-seal-check"></i></span>
-      <h2 class="words">Every report sets out the reasoning, the risks and any holding I have in the security.</h2>
-      <p>So you can check the work and decide for yourself.</p>
-    </div>
-  </section>
-
-  <section class="band tint">
-    <div class="wrap">
-      <div class="sec-head rv">
-        <h2>How onboarding works</h2>
-        <p>These are the steps SEBI requires before research is provided to a client.</p>
-      </div>
-      <ol class="steps rv">
-        <li><i class="ph ph-user-plus"></i><h3>Registration</h3><p>You register as a user. No recommendation is given before onboarding is complete.</p></li>
-        <li><i class="ph ph-file-text"></i><h3>Terms and consent</h3><p>You read the terms of service and the Most Important Terms, and give consent before any fee.</p></li>
-        <li><i class="ph ph-identification-card"></i><h3>KYC</h3><p>KYC for fee-paying clients, through a KYC Registration Agency.</p></li>
-        <li><i class="ph ph-currency-inr"></i><h3>Fee</h3><p>Paid by bank transfer, UPI or cheque. Never in cash. You receive an invoice for every payment.</p></li>
-        <li><i class="ph ph-chart-line-up"></i><h3>Reports</h3><p>Every report goes to all clients of a service at the same time. You decide whether to act on it.</p></li>
-      </ol>
-    </div>
-  </section>
-
-  <section class="band">
-    <div class="wrap">
-      <div class="sec-head rv"><h2>Nature of business</h2></div>
-      <div class="svc rv">
-        <div class="lead">
-          <h3>Research analyst services</h3>
-          <p>Fiscal First Research prepares research reports and recommendations on Indian listed securities. The services are offered to individual investors.</p>
-          <ul><li>Research reports on listed companies and securities</li><li>Analysis of market trends that affect them</li><li>Recommendations based on that research, with the reasoning and risks set out</li><li>Every report discloses any holding I or my relatives have in the security</li></ul>
-        </div>
-        <div class="side">
-          <div class="card"><h3><i class="ph ph-warning-circle"></i> Market risk</h3><p class="small" style="margin:0">Recommendations carry no assurance of returns. Any decision to act on a report is the client's own.</p></div>
-          <div class="card"><h3><i class="ph ph-scales"></i> No trading for you</h3><p class="muted small" style="margin:0">I never place trades for clients, hold client money or ask for trading, demat or bank logins.</p></div>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <section class="band">
-    <div class="wrap">
-      <div class="analyst rv">
-        <div class="ph-wrap"><div class="portrait"><img src="ayush-rathore.jpg" alt="Photograph of Ayush Rathore" width="413" height="531" loading="lazy"><div><b>AR</b>Ayush Rathore</div></div></div>
-        <div>
-          <h2>Meet the analyst</h2>
-          <p class="lede">I'm a SEBI registered Research Analyst. I run Fiscal First Research as its sole proprietor.</p>
-          <ul class="creds"><li>Bachelor of Engineering, Information Technology</li><li>NISM Series XV</li><li>Agar Malwa, Madhya Pradesh</li></ul>
-          <a class="regbadge" href="https://www.sebi.gov.in/sebiweb/other/OtherAction.do?doRecognisedFpi=yes&amp;intmId=14" target="_blank" rel="noopener"><i class="ph-fill ph-seal-check"></i><span>SEBI Registered Research Analyst<b class="num">INH000032197</b></span></a>
-          <p style="margin-top:18px"><a href="#about">More about Ayush Rathore</a></p>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <section class="band" style="padding-top:0">
-    <div class="wrap">
-      <div class="upi rv">
-        <i class="ph ph-shield-check big" aria-hidden="true"></i>
-        <div>
-          <h2 style="font-size:1.25rem;margin-bottom:4px">Paying fees safely</h2>
-          <div class="id num">My SEBI validated UPI ID (ending .ra@valid) will be shown here once my bank issues it. Until then, pay only by bank transfer to the account named on your invoice.</div>
-          <p class="muted small" style="margin:6px 0 0">SEBI gives every registered research analyst a UPI handle ending in <b>.ra@valid</b>. Before you pay, check the UPI ID and bank account on SEBI Check on the SEBI website. If someone asks you to pay into any other account, it is not me.</p>
-        </div>
-        <a class="btn" href="https://www.sebi.gov.in" target="_blank" rel="noopener">Open SEBI website</a>
-      </div>
-    </div>
-  </section>
-
-  <section class="band tint">
-    <div class="wrap">
-      <div class="faqwrap">
-      <div class="rv"><h2>Questions people ask before signing up</h2><p class="muted">Answers to what clients most often ask about the research, fees and how the service works.</p></div>
-      <div class="faq rv">
-        <details><summary>Do you own the stocks you write about?</summary><p>Sometimes. Every report states whether I or my relatives hold the stock, and I follow SEBI's trading restrictions around the date of a report.</p></details>
-        <details><summary>Will you trade for me or manage my money?</summary><p>No. I can't execute any trade on your behalf and I never ask for your trading, demat or bank login or OTP.</p></details>
-        <details><summary>What does it cost and how do I pay?</summary><p>The fee is shared with you before you sign up and is written into the terms of service. For individual and HUF clients, SEBI caps a research analyst's fee at ₹1,51,000 a year per family. You pay by bank transfer, UPI or cheque. Cash is not accepted.</p></details>
-        <details><summary>What if I cancel?</summary><p>You get back the fee for the unexpired period. There is no breakage fee.</p></details>
-        <details><summary>Do you show your track record?</summary><p>No. SEBI lets research analysts publish performance only after it is verified by the Past Risk and Return Verification Agency (PaRRVA), so this site carries no return figures.</p></details>
-        <details><summary>Is AI used in the research?</summary><p>No. Research reports and recommendations are prepared without AI tools. The details are on the <a href="#disclosures:ai">Disclosures</a> page.</p></details>
-      </div>
-      </div>
-    </div>
-  </section>
-
   <section class="band" id="book">
     <div class="wrap split">
       <div class="rv">
@@ -709,16 +773,30 @@ html:not(.icons) i.ph,html:not(.icons) i.ph-fill{display:none!important}
             </select></div>
           <label class="check" for="bConsent"><input type="checkbox" id="bConsent" required> <span>I agree to be contacted about this enquiry. My details are used as set out in the <a href="#policies:privacy">privacy notice</a>.</span></label>
           <span class="err" id="bConsentErr" aria-live="polite"></span>
+          <input class="hp" name="website" tabindex="-1" autocomplete="off" aria-hidden="true" aria-label="Leave this empty">
           <p style="margin-top:14px"><button class="btn" type="submit">Send message</button></p>
+          <p class="small muted" style="margin:0">Your message comes straight to me. I reply from the number or email on this page.</p>
         </form>
         <div class="ok" id="bookOk" role="status" tabindex="-1">
-          <h3>Your email is ready to send</h3>
-          <p>Reference <b class="num" id="bookRef"></b>. Your email app has opened with the message filled in. Press send there, and I'll reply from the number or email on this page.</p>
-          <p class="small muted">If no email app opened, <a id="bookMail" href="#">open the message again</a> or write to fiscalfirst.research@gmail.com.</p>
+          <h3 id="bookOkH">Your email is ready to send</h3>
+          <p>Reference <b class="num" id="bookRef"></b>. <span id="bookOkT">Your email app has opened with the message filled in. Press send there, and I'll reply from the number or email on this page.</span></p>
+          <p class="small muted" id="bookOkM">If no email app opened, <a id="bookMail" href="#">open the message again</a> or write to fiscalfirst.research@gmail.com.</p>
         </div>
       </div>
     </div>
   </section>
+
+
+
+
+
+
+
+
+
+
+
+
 </section>
 
 <!-- ============ ABOUT ============ -->
@@ -819,7 +897,7 @@ html:not(.icons) i.ph,html:not(.icons) i.ph-fill{display:none!important}
 
 <!-- ============ DISCLOSURES ============ -->
 <section class="page" id="p-disclosures" data-title="Disclosures">
-  <div class="phead"><div class="wrap"><div class="crumbs">Home / Disclosures</div><h1>Disclosures</h1><p>Everything SEBI asks me to tell you before you sign up, in one place. Last updated 27 November 2026.</p></div></div>
+  <div class="phead"><div class="wrap"><div class="crumbs">Home / Disclosures</div><h1>Disclosures</h1><p>Everything SEBI asks me to tell you before you sign up, in one place. Last updated 1 December 2026.</p></div></div>
   <div class="wrap doc">
     <aside aria-label="Sections">
       <a href="#disclosures:reg">Registration details</a><a href="#disclosures:mitc">Most Important Terms</a><a href="#disclosures:ai">Use of AI tools</a><a href="#disclosures:coi">Conflicts of interest</a><a href="#disclosures:audit">Compliance audit</a><a href="#disclosures:disc">Disclaimers</a>
@@ -984,6 +1062,7 @@ html:not(.icons) i.ph,html:not(.icons) i.ph-fill{display:none!important}
           <li><b>Why:</b> to onboard you, <span>to send you research</span>, to collect fees, and to keep the records SEBI requires.</li>
           <li><b>Who sees it:</b> me, and the KYC registration agency and auditors where the law requires. I don't sell or share your data for marketing.</li>
           <li><b>How long:</b> for as long as SEBI's regulations require me to keep records, currently at least five years, and then it is deleted.</li>
+          <li><b>Messages you send through this site:</b> the contact and complaint forms store your message in a database run for me by my website provider, BuildWright Consultants, on Google's Firebase service. I read them after signing in, and BuildWright has access only to keep the service running.</li>
           <li><b>Your choices:</b> you can ask to see, correct or delete your data, or withdraw consent for anything not required by law, by writing to fiscalfirst.research@gmail.com.</li>
           <li><b>Contact for privacy questions:</b> Ayush Rathore, fiscalfirst.research@gmail.com, +91 94068 55366.</li>
         </ul>
@@ -1016,9 +1095,8 @@ html:not(.icons) i.ph,html:not(.icons) i.ph-fill{display:none!important}
   <div class="wrap">
     <div class="cols">
       <div>
-        <div class="fbrand"><img class="logo img" src="fiscal-first-mark.png" alt="" height="48"><h4 style="margin:0">Fiscal <em>First</em> Research</h4></div>
+        <div class="fbrand"><img class="logo img" src="fiscal-first-mark-light.png" alt="" height="48"><h4 style="margin:0">Fiscal <em>First</em> Research</h4></div>
         <p style="margin-bottom:6px">Ayush Rathore, Proprietor</p>
-        <p style="margin-bottom:6px">SEBI Registered <span>Research Analyst</span>, Individual<br>Reg. No. <span class="num">INH000032197</span>, valid from 13 November 2026, perpetual</p>
         <p style="margin-bottom:6px">Makan No. 181, Ward No. 5, Chhatri Colony, Soyat Kalan, Agar Malwa, Madhya Pradesh 465449<br><span class="num">+91 94068 55366</span>, fiscalfirst.research@gmail.com</p>
         <p class="muted" style="margin:0"><span>Compliance contact</span>: Ayush Rathore. SEBI office: Western Regional Office, Ahmedabad.</p>
       </div>
@@ -1063,6 +1141,9 @@ html:not(.icons) i.ph,html:not(.icons) i.ph-fill{display:none!important}
 const $=(s,r=document)=>r.querySelector(s), $$=(s,r=document)=>[...r.querySelectorAll(s)];
 const root=document.documentElement;
 
+/* Sample copies: contact and channel links do nothing real, and the design switcher works inside the packed preview too */
+const SAMPLE=false;
+
 /* Menu */
 const nav=$('#nav'), menuBtn=$('#menuBtn');
 menuBtn.addEventListener('click',()=>{const o=nav.classList.toggle('open');menuBtn.setAttribute('aria-expanded',String(o));});
@@ -1084,7 +1165,7 @@ function route(path,keepScroll){
   let [p,sub]=current.split(':');
   if(!pages.includes(p)) p='home';
   $$('.page').forEach(s=>s.classList.toggle('on',s.id==='p-'+p));
-  $$('nav.main a').forEach(a=>{const h=a.getAttribute('href').slice(1).split(':')[0];a.toggleAttribute('aria-current',h===p&&!a.classList.contains('btn'));if(h===p&&!a.classList.contains('btn'))a.setAttribute('aria-current','page');});
+  $$('nav.main a').forEach(a=>{const h=a.getAttribute('href').slice(1);a.toggleAttribute('aria-current',h===p&&!a.classList.contains('btn'));if(h===p&&!a.classList.contains('btn'))a.setAttribute('aria-current','page');});
   nav.classList.remove('open');menuBtn.setAttribute('aria-expanded','false');
   const pageEl=$('#p-'+p);
   document.title=(p==='home'?'Fiscal First Research':pageEl.dataset.title+' | Fiscal First Research')+' | Ayush Rathore, SEBI Registered Research Analyst';
@@ -1153,27 +1234,68 @@ function validate(form){
 }
 const ref=(p)=>{const d=new Date();return p+'-'+d.getFullYear()+String(d.getMonth()+1).padStart(2,'0')+String(d.getDate()).padStart(2,'0')+'-'+Math.floor(1000+Math.random()*9000);};
 
-$('#bookForm').addEventListener('submit',e=>{
+/* Forms inbox (site.json forms): messages go to Firestore and show on admin.html. The Firebase SDK loads only on submit.
+   If saving fails, the form falls back to opening the visitor's email app. */
+const FORMS={"site":"fiscalfirst","firebase":{"apiKey":"AIzaSyBURyCQmEIIvLLJLWydIjo8HAPizsuuyjI","authDomain":"build-right-xfim91.firebaseapp.com","projectId":"build-right-xfim91","appId":"1:1068337811990:web:13b08a36571d3831c75b37"}};
+let fb=null;
+async function save(kind,data){
+  if(!FORMS) return false;
+  try{
+    if(!fb){const u='https://www.gstatic.com/firebasejs/12.15.0/';
+      const [app,fs]=await Promise.all([import(u+'firebase-app.js'),import(u+'firebase-firestore.js')]);
+      fb={fs,db:fs.getFirestore(app.initializeApp(FORMS.firebase))};}
+    await fb.fs.addDoc(fb.fs.collection(fb.db,'siteForms',FORMS.site,'messages'),{kind,...data,status:'new',createdAt:fb.fs.serverTimestamp()});
+    return true;
+  }catch(err){console.error('form save failed',err);return false;}
+}
+
+$('#bookForm').addEventListener('submit',async e=>{
   e.preventDefault(); const f=e.target;
   let ok=validate(f);
   const c=$('#bConsent'); $('#bConsentErr').textContent=c.checked?'':'Please tick the box so I can contact you.';
   if(!c.checked){ if(ok) c.focus(); ok=false; }
   if(!ok) return;
   const r=ref('ENQ'); $('#bookRef').textContent=r;
-  const body='Reference: '+r+'\nName: '+f.name.value+'\nMobile: '+f.phone.value+'\nEmail: '+f.email.value+'\nNeed: '+f.need.value+'\nAssistance: '+(f.assist.value||'No')+'\n\n'+f.msg.value;
-  const mail='mailto:fiscalfirst.research@gmail.com?subject='+encodeURIComponent('Website enquiry '+r)+'&body='+encodeURIComponent(body);
-  $('#bookMail').href=mail; location.href=mail;
+  const btn=f.querySelector('button[type="submit"]'); btn.disabled=true; btn.textContent='Sending...';
+  // A filled honeypot is a bot: show success and store nothing.
+  const saved=f.website.value ? true : await save('enquiry',{ref:r,name:f.name.value.trim(),phone:f.phone.value.trim(),email:f.email.value.trim(),topic:f.need.value,message:f.msg.value.trim(),assist:f.assist.value||'No'});
+  if(saved){
+    $('#bookOkH').textContent='Message received'; $('#bookOkT').textContent="I'll reply from the number or email on this page."; $('#bookOkM').hidden=true;
+  }else{
+    const body='Reference: '+r+'\nName: '+f.name.value+'\nMobile: '+f.phone.value+'\nEmail: '+f.email.value+'\nNeed: '+f.need.value+'\nAssistance: '+(f.assist.value||'No')+'\n\n'+f.msg.value;
+    const mail='mailto:fiscalfirst.research@gmail.com?subject='+encodeURIComponent('Website enquiry '+r)+'&body='+encodeURIComponent(body);
+    $('#bookMail').href=mail; if(!SAMPLE) location.href=mail;
+  }
   f.style.display='none'; const ok2=$('#bookOk'); ok2.classList.add('show'); ok2.focus();
 });
 
-$('#grvForm').addEventListener('submit',e=>{
+/* Hero call-back form (site.json hero.form). "Ask about this service" buttons pick the service there. */
+const hf=$('#heroForm');
+if(hf){
+  document.addEventListener('click',e=>{const b=e.target.closest('[data-service]'); if(!b) return; const sel=$('#hService'); if([...sel.options].some(o=>o.text===b.dataset.service)) sel.value=b.dataset.service; setTimeout(()=>{$('#hName').focus({preventScroll:true});},60);});
+  hf.addEventListener('submit',async e=>{
+    e.preventDefault(); let ok=validate(hf);
+    const c=$('#hConsent'); $('#hConsentErr').textContent=c.checked?'':'Please tick the box so we can call you.';
+    if(!c.checked){ if(ok) c.focus(); ok=false; } if(!ok) return;
+    const r=ref('ENQ'); $('#heroRef').textContent=r;
+    const btn=hf.querySelector('button[type="submit"]'); btn.disabled=true; btn.textContent='Sending...';
+    const saved=hf.website.value ? true : await save('enquiry',{ref:r,name:hf.name.value.trim(),phone:hf.phone.value.trim(),email:'',topic:hf.service.value,message:'Call-back request from the form at the top of the home page.',assist:'No'});
+    if(!saved){ $('#heroOkM').hidden=false; if(!SAMPLE) location.href='mailto:fiscalfirst.research@gmail.com?subject='+encodeURIComponent('Call-back request '+r)+'&body='+encodeURIComponent('Name: '+hf.name.value+'\nMobile: '+hf.phone.value+'\nService: '+hf.service.value); }
+    hf.style.display='none'; const o=$('#heroOk'); o.classList.add('show'); o.focus();
+  });
+}
+
+$('#grvForm').addEventListener('submit',async e=>{
   e.preventDefault(); const f=e.target; if(!validate(f)) return;
   const due=new Date(); due.setDate(due.getDate()+21);
   const r=ref('GRV'), dueTxt=due.toLocaleDateString('en-IN',{day:'numeric',month:'long',year:'numeric'});
   $('#grvRef').textContent=r; $('#grvDue').textContent=dueTxt;
+  const btn=f.querySelector('button[type="submit"]'); btn.disabled=true;
+  // Complaints are recorded in the inbox and still emailed, so the 21-day clock never depends on someone opening the admin page.
+  await save('complaint',{ref:r,name:$('#gName').value.trim(),phone:$('#gPhone').value.trim(),email:$('#gEmail').value.trim(),topic:$('#gType').value,message:$('#gText').value.trim(),assist:'No'});
   const body='Reference: '+r+'\nName: '+$('#gName').value+'\nRegistered mobile: '+$('#gPhone').value+'\nRegistered email: '+$('#gEmail').value+'\nAbout: '+$('#gType').value+'\nReply due by: '+dueTxt+'\n\n'+$('#gText').value;
   const mail='mailto:fiscalfirst.research@gmail.com?subject='+encodeURIComponent('Complaint '+r)+'&body='+encodeURIComponent(body);
-  $('#grvMail').href=mail; location.href=mail;
+  $('#grvMail').href=mail; if(!SAMPLE) location.href=mail;
   f.style.display='none'; const ok=$('#grvOk'); ok.classList.add('show'); ok.focus();
 });
 
