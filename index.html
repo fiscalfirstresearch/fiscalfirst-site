@@ -1237,13 +1237,16 @@ const ref=(p)=>{const d=new Date();return p+'-'+d.getFullYear()+String(d.getMont
 /* Forms inbox (site.json forms): messages go to Firestore and show on admin.html. The Firebase SDK loads only on submit.
    If saving fails, the form falls back to opening the visitor's email app. */
 const FORMS={"site":"fiscalfirst","firebase":{"apiKey":"AIzaSyBURyCQmEIIvLLJLWydIjo8HAPizsuuyjI","authDomain":"build-right-xfim91.firebaseapp.com","projectId":"build-right-xfim91","appId":"1:1068337811990:web:13b08a36571d3831c75b37"}};
-let fb=null;
+let fbP=null;
+// Starts loading the SDK the first time someone clicks into a form, so the send itself is quick.
+const loadFb=()=>fbP||(fbP=(async()=>{const u='https://www.gstatic.com/firebasejs/12.15.0/';
+  const [app,fs]=await Promise.all([import(u+'firebase-app.js'),import(u+'firebase-firestore.js')]);
+  return {fs,db:fs.getFirestore(app.initializeApp(FORMS.firebase))};})().catch(e=>{fbP=null;throw e;}));
+if(FORMS) document.addEventListener('focusin',e=>{if(e.target.closest('form'))loadFb().catch(()=>{});});
 async function save(kind,data){
   if(!FORMS) return false;
   try{
-    if(!fb){const u='https://www.gstatic.com/firebasejs/12.15.0/';
-      const [app,fs]=await Promise.all([import(u+'firebase-app.js'),import(u+'firebase-firestore.js')]);
-      fb={fs,db:fs.getFirestore(app.initializeApp(FORMS.firebase))};}
+    const fb=await loadFb();
     await fb.fs.addDoc(fb.fs.collection(fb.db,'siteForms',FORMS.site,'messages'),{kind,...data,status:'new',createdAt:fb.fs.serverTimestamp()});
     return true;
   }catch(err){console.error('form save failed',err);return false;}
