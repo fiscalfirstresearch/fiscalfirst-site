@@ -344,7 +344,7 @@ footer .warn{font-weight:700;color:var(--text);background:var(--pop-soft);border
 @media (max-width:860px){.analyst{grid-template-columns:1fr;padding:20px}.analyst .portrait{max-width:300px}}
 .portrait img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:2}
 /* Business look: ticker, photo hero, service cards, markets band */
-.ticker{background:var(--surface);border-bottom:1px solid var(--line);min-height:46px}
+.ticker{background:#0b1630;min-height:46px}
 .topbar{background:var(--text);color:#c9cfe6;font-size:.84rem}
 .topbar .wrap{display:flex;gap:6px 26px;flex-wrap:wrap;align-items:center;padding-top:8px;padding-bottom:8px}
 .topbar a{color:#fff;text-decoration:none;display:inline-flex;align-items:center;gap:6px;min-height:24px}
@@ -374,7 +374,8 @@ footer .warn{font-weight:700;color:var(--text);background:var(--pop-soft);border
 .scard p{margin:0;color:var(--muted);font-size:.95rem}
 .markets{background:linear-gradient(rgb(255 255 255 / .9),rgb(255 255 255 / .94)),var(--mimg) center/cover fixed}
 .mk-grid{display:grid;grid-template-columns:1fr 1fr;gap:20px}
-.mk{padding:10px;overflow:hidden}
+.mk{padding:10px;overflow:hidden;background:#0b1630;color-scheme:dark}
+.mk.on{outline:3px solid var(--accent);outline-offset:3px}
 .mk-note{color:var(--muted);margin-top:14px}
 @media (max-width:860px){.scards,.mk-grid{grid-template-columns:1fr}.markets{background-attachment:scroll}}
 @media (prefers-reduced-motion:reduce){.scard{transition:none}.scard:hover{transform:none}}
@@ -652,12 +653,16 @@ html:not(.icons) i.ph,html:not(.icons) i.ph-fill{display:none!important}
   </section>
   <section class="band markets" id="markets" style="--mimg:url('https://images.unsplash.com/photo-1651341050677-24dba59ce0fd?w=1800&q=70&auto=format&fit=crop')">
     <div class="wrap">
-      <div class="sec-head rv"><h2>Markets today</h2><p>Live index levels and the economic events coming up this week in India and the US.</p></div>
+      <div class="sec-head rv"><h2>Markets today</h2><p>Past-year charts of the Sensex, the Sensex 50, the S&amp;P 500, the rupee, gold and Brent crude.</p></div>
       <div class="mk-grid rv">
-        <div class="card mk"><div class="tradingview-widget-container"><div class="tradingview-widget-container__widget"></div><script type="text/javascript" src="https://s3.tradingview.com/external-embedding/embed-widget-market-quotes.js" async>{"width":"100%","height":420,"symbolsGroups":[{"name":"Indices","symbols":[{"name":"BSE:SENSEX","displayName":"Sensex"},{"name":"BSE:SNSX50","displayName":"Sensex 50"},{"name":"FX_IDC:USDINR","displayName":"USD to INR"},{"name":"TVC:GOLD","displayName":"Gold"},{"name":"TVC:UKOIL","displayName":"Brent crude"},{"name":"FOREXCOM:SPXUSD","displayName":"S&P 500"}]}],"showSymbolLogo":false,"isTransparent":true,"colorTheme":"light","locale":"en"}</script></div></div>
-        <div class="card mk"><div class="tradingview-widget-container"><div class="tradingview-widget-container__widget"></div><script type="text/javascript" src="https://s3.tradingview.com/external-embedding/embed-widget-events.js" async>{"width":"100%","height":420,"colorTheme":"light","isTransparent":true,"locale":"en","importanceFilter":"0,1","countryFilter":"in,us"}</script></div></div>
+        <div class="card mk" data-t="Chart panel: Sensex, Sensex 50, S&amp;P 500"><div class="tradingview-widget-container"><div class="tradingview-widget-container__widget"></div><script type="text/javascript" src="https://s3.tradingview.com/external-embedding/embed-widget-symbol-overview.js" async>{"symbols":[["Sensex","BSE:SENSEX|12M"],["Sensex 50","BSE:SNSX50|12M"],["S&P 500","FOREXCOM:SPXUSD|12M"]],"width":"100%","height":400,"colorTheme":"dark","isTransparent":false,"backgroundColor":"#0b1630","fontColor":"#e6e9f2","gridLineColor":"rgba(255,255,255,.08)","fontSize":"12","locale":"en"}</script></div></div><div class="card mk" data-t="Chart panel: USD to INR, Gold, Brent crude"><div class="tradingview-widget-container"><div class="tradingview-widget-container__widget"></div><script type="text/javascript" src="https://s3.tradingview.com/external-embedding/embed-widget-symbol-overview.js" async>{"symbols":[["USD to INR","FX_IDC:USDINR|12M"],["Gold","TVC:GOLD|12M"],["Brent crude","TVC:UKOIL|12M"]],"width":"100%","height":400,"colorTheme":"dark","isTransparent":false,"backgroundColor":"#0b1630","fontColor":"#e6e9f2","gridLineColor":"rgba(255,255,255,.08)","fontSize":"12","locale":"en"}</script></div></div>
       </div>
-      <p class="small rv mk-note">Market data comes from TradingView and may be delayed. It is shown for information only and is not a research recommendation.</p>
+      <p class="small rv mk-note">Market data comes from TradingView and may be delayed. A small E next to a figure means it is the end-of-day price. Each chart is a picture; the latest level and the change are written above it. All of it is shown for information only and is not a research recommendation.</p>
+      <script>(()=>{const m=[...document.querySelectorAll('.mk')];
+        // TradingView gives every frame the same title, and browsers don't style a frame that holds focus: do both here
+        m.forEach(c=>new MutationObserver(()=>{const f=c.querySelector('iframe');if(f&&f.title!==c.dataset.t)f.title=c.dataset.t}).observe(c,{childList:true,subtree:true,attributes:true,attributeFilter:['title']}));
+        // no event fires when focus goes from one frame to the next, so look four times a second
+        setInterval(()=>m.forEach(c=>c.classList.toggle('on',document.activeElement?.tagName==='IFRAME'&&c.contains(document.activeElement))),250)})()</script>
     </div>
   </section>
   <section class="band tint">
@@ -1088,7 +1093,7 @@ html:not(.icons) i.ph,html:not(.icons) i.ph-fill{display:none!important}
           <li><b>Quick settings:</b> low vision, dyslexia, seizure safe and easier focus turn on several of these together.</li>
         </ul>
         <h3>Known limits</h3>
-        <p>The moving index strip and the two market panels on the home page come from TradingView. Some of their text has low contrast and some of their small pictures have no description, and I can't change that from this site. "Stop animations" hides the moving strip. If you need any of those figures, call or write and I'll read them out or send them as text.</p>
+        <p>The two chart panels on the home page come from TradingView, and I can't change how they are built. The small E that marks an end-of-day price has low contrast, so its meaning is written under the panels. The chart lines have no description for screen readers, but the latest level and the change are written above them. TradingView's logo link shows no focus ring of its own, so the whole panel gets one. If you need any of those figures, call or write and I'll read them out or send them as text.</p>
         <dl class="kv">
           <dt>Nodal Officer for digital accessibility</dt><dd>Ayush Rathore (proprietor), fiscalfirst.research@gmail.com, +91 94068 55366</dd>
           <dt>Report a problem</dt><dd>Email the address above, call, or use the <a href="#complaints">complaint form</a> and choose "Website accessibility". You get a reply within 21 days.</dd>
